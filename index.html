@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حياة حسام 🎗️</title>
+  <meta name="theme-color" content="#0a192f" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy: #0a192f;
+      --navy-2: #112240;
+      --gold: #e5b832;
+      --gold-soft: rgba(229, 184, 50, 0.16);
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 2px solid var(--gold);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 1rem; white-space: nowrap; }
+    .brand small { color: var(--gold); font-size: 0.76rem; display: block; }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 184, 50, 0.45);
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .icon-btn.dark { background: var(--navy-2); color: #fff; }
+    main { max-width: 940px; margin: 14px auto; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(229, 184, 50, 0.35);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 1.4rem; }
+    .hero p { margin: 0 0 12px; color: #cbd5e1; font-size: 0.9rem; line-height: 1.5; }
+    .cta-gold {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      white-space: nowrap;
+    }
+    .pill.blue { background: #dbeafe; color: #1e40af; }
+    .pill.green { background: #dcfce7; color: #166534; }
+    .card h3 { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .metric { font-size: 1.5rem; font-weight: 900; color: var(--navy); margin-top: 6px; }
+    .sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .bar {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar > i { display: block; height: 100%; background: var(--navy); transition: width 0.25s ease; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    input, select, textarea {
+      flex: 1;
+      min-width: 125px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .btn {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+    .btn.secondary { background: var(--navy); color: #fff; }
+    .btn.ghost { background: #f1f5f9; color: var(--navy); border: 1px solid var(--border); }
+    .btn.danger { background: #fee2e2; color: #991b1b; }
+    ul { list-style: none; padding: 0; margin: 10px 0 0; }
+    li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chat-box {
+      max-height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .msg { padding: 10px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.5; max-width: 88%; }
+    .msg.user { background: var(--navy); color: #fff; align-self: flex-start; }
+    .msg.bot { background: #fff; border: 1px solid var(--border); align-self: flex-end; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .chip {
+      background: var(--gold-soft);
+      color: var(--navy);
+      border: 1px solid rgba(229, 184, 50, 0.5);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .mini-stat strong { display: block; font-size: 1.05rem; color: var(--navy); }
+    .mini-stat span { font-size: 0.75rem; color: var(--muted); }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 3px;
+      z-index: 20;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px 5px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    nav button.active { color: var(--navy); background: var(--gold-soft); }
+    .status-line { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="./icon.png" alt="حياة حسام" onerror="this.onerror=null;this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a192f%22/><text x=%2250%22 y=%2268%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22%23e5b832%22>%F0%9F%8E%97</text></svg>';" />
+      <div>
+        <h1>حياة حسام 🎗️</h1>
+        <small id="levelLabel">المستوى 1 • 120 XP</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" title="المساعد الذكي" onclick="openTab('tab-ai')">✨</button>
+      <button class="icon-btn dark" title="الإعدادات وSupabase" onclick="openTab('tab-settings')">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-home" class="section active">
+      <div class="hero">
+        <span class="badge">🎗️ بكالوريا 2027 • شعبة رياضيات (حر)</span>
+        <h2>مرحباً يا حسام 👋</h2>
+        <p>انضباطك اليومي في الدراسة، العبادة، الرياضة، وتدريس الرياضيات هو سر تميزك. واصل التقدم واجمع نقاط الـ XP!</p>
+        <button class="cta-gold" onclick="openTab('tab-ai')">✨ اسأل المساعد الذكي</button>
+        <div class="bar"><i id="barLevel" style="width:0%"></i></div>
+        <div class="sub" id="levelSub" style="color:#e2e8f0">المتبقي للمستوى القادم: 120 XP</div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-top"><h3>الدروس المنجزة</h3><span class="pill blue" id="readinessPill">جاهزية 50%</span></div>
+          <div class="metric" id="homeLessons"><bdi>2 / 4</bdi></div>
+          <div class="sub">شعبة رياضيات</div>
+          <div class="bar"><i id="barLessons" style="width:50%"></i></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>الصلوات المنجزة</h3><span class="pill">اليوم</span></div>
+          <div class="metric" id="homePrayers"><bdi>1 / 5</bdi></div>
+          <div class="sub">الصلوات الخمس</div>
+          <div class="bar"><i id="barPrayers" style="width:20%"></i></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>تلاميذ الرياضيات</h3><span class="pill green">العمل</span></div>
+          <div class="metric" id="homeStudents">2</div>
+          <div class="sub" id="homeUnpaid">غير مدفوع: 2000 دج</div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>هدف البروتين</h3><span class="pill" id="proteinPctPill">0%</span></div>
+          <div class="metric" id="homeProtein">0 غ</div>
+          <div class="sub" id="homeWeight">الوزن: 63 كغ • الطول: 180 سم • BMI: 19.4</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>مؤقت التركيز (باك 2027)</h3>
+          <span class="pill blue" id="focusTimer">45:00</span>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="startFocus(45)">بدء 45 د</button>
+          <button class="btn secondary" onclick="startFocus(25)">بدء 25 د</button>
+          <button class="btn ghost" onclick="stopFocus()">إيقاف</button>
+        </div>
+        <div class="sub" id="focusMsg">جلسات اليوم: 0 • إتمام الجلسة يمنحك +30 XP.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>بني موحلي تقنية (أفكار ومشاريع)</h3><span class="pill green">محلي</span></div>
+        <div class="row">
+          <input id="ideaInput" placeholder="مثال: حجز مواعيد الحلاقين أو رقمنة محل" />
+          <button class="btn" onclick="addIdea()">إضافة فكرة</button>
+        </div>
+        <ul id="ideaList"></ul>
+        <div class="sub">قرى محيط بني موحلي: تيشي، بوسعادة، قنطيجة، أقمون، تيزي يسان، آيت ختال، حيدوس، أمزوق، أغني فوغال.</div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-top"><h3>تحدي الشطرنج اليومي</h3><span class="pill">Nf3 / Be4</span></div>
+          <div class="sub" id="chessPuzzle">لغز شطرنج</div>
+          <div class="row">
+            <button class="btn ghost" onclick="nextChessPuzzle()">لغز جديد</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>قائمة مشاهدة نظيفة</h3><span class="pill blue">بدون مشاهد خادشة</span></div>
+          <div class="row">
+            <input id="watchInput" placeholder="اسم مسلسل أو فيلم..." />
+            <button class="btn" onclick="addWatch()">إضافة</button>
+          </div>
+          <ul id="watchList"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>حالة المزامنة والشبكة</h3><span class="pill blue" id="syncBadge">محلي</span></div>
+        <div class="sub" id="syncSummary">البيانات محفوظة محلياً على الجهاز.</div>
+        <div class="sub" id="netStatus">الشبكة: جاري الفحص...</div>
+      </div>
+    </section>
+
+    <section id="tab-study" class="section">
+      <div class="card">
+        <div class="card-top"><h3>دروس بكالوريا 2027 (شعبة رياضيات)</h3><span class="pill blue" id="studyCountPill"><bdi>2 / 4</bdi></span></div>
+        <div class="row">
+          <input id="lessonInput" placeholder="مثال: المتتاليات العددية" />
+          <input id="lessonTrack" placeholder="المجال (رياضيات / فيزياء / لغة)" />
+          <button class="btn" onclick="addLesson()">إضافة</button>
+        </div>
+        <div class="chips">
+          <button class="chip" onclick="setLessonFilter('all')">الكل</button>
+          <button class="chip" onclick="setLessonFilter('done')">منجز</button>
+          <button class="chip" onclick="setLessonFilter('todo')">غير منجز</button>
+        </div>
+        <ul id="lessonList"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>المهارات واللغات (2026–2027)</h3><span class="pill">متابعة</span></div>
+        <ul id="skillList"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>مراجعة متباعدة (فرنسية / إنجليزية)</h3><span class="pill green">SRS</span></div>
+        <div class="row">
+          <input id="srsWord" placeholder="الكلمة (مثال: persévérance)" />
+          <input id="srsMeaning" placeholder="المعنى" />
+          <button class="btn" onclick="addSrs()">حفظ</button>
+        </div>
+        <ul id="srsList"></ul>
+      </div>
+    </section>
+
+    <section id="tab-faith" class="section">
+      <div class="card">
+        <div class="card-top"><h3>الصلوات الخمس</h3><span class="pill" id="faithCountPill"><bdi>1 / 5</bdi></span></div>
+        <div class="row">
+          <button class="btn" onclick="completeAllPrayers()">إتمام كل الصلوات</button>
+          <button class="btn ghost" onclick="resetPrayers()">تصفير اليوم</button>
+        </div>
+        <ul id="prayerList"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>أذكار وعدّاد سريع</h3><span class="pill blue" id="dhikrCount">0</span></div>
+        <div class="row">
+          <button class="btn" onclick="incDhikr(1)">+1 تسبيحة</button>
+          <button class="btn secondary" onclick="incDhikr(33)">+33</button>
+          <button class="btn ghost" onclick="resetDhikr()">تصفير</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fitness" class="section">
+      <div class="card">
+        <div class="card-top"><h3>البروتين اليومي</h3><span class="pill">الهدف 120–150 غ</span></div>
+        <div class="row">
+          <input id="proteinInput" type="number" min="0" placeholder="أدخل غرامات البروتين" />
+          <button class="btn" onclick="setProtein()">تحديث</button>
+        </div>
+        <div class="chips">
+          <button class="chip" onclick="addProtein(18)">+ بيض (18 غ)</button>
+          <button class="chip" onclick="addProtein(20)">+ عدس/معكرونة (20 غ)</button>
+          <button class="chip" onclick="addProtein(15)">+ حليب/كاوكاو (15 غ)</button>
+        </div>
+        <div class="sub" id="proteinFeedback">ابدأ بإضافة وجباتك اليومية.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>مؤقت راحة التمارين</h3><span class="pill blue" id="restTimer">01:30</span></div>
+        <div class="row">
+          <button class="btn ghost" onclick="startRest(60)">60 ث</button>
+          <button class="btn ghost" onclick="startRest(90)">90 ث</button>
+          <button class="btn ghost" onclick="startRest(120)">120 ث</button>
+        </div>
+        <div class="row">
+          <input id="weightInput" type="number" step="0.1" placeholder="الوزن الحالي (كغ)" />
+          <button class="btn" onclick="updateWeight()">تسجيل الوزن</button>
+        </div>
+        <ul id="weightHistory"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>جدول التمارين والتغذية</h3><span class="pill green">نشط</span></div>
+        <ul id="workoutList"></ul>
+      </div>
+    </section>
+
+    <section id="tab-tutoring" class="section">
+      <div class="card">
+        <div class="card-top"><h3>تلاميذ الرياضيات (بني موحلي)</h3><span class="pill green" id="unpaidPill">غير مدفوع: 2000 دج</span></div>
+        <div class="grid-3">
+          <div class="mini-stat"><strong id="finTotal">0 دج</strong><span>الإجمالي</span></div>
+          <div class="mini-stat"><strong id="finPaid">0 دج</strong><span>المحصّل</span></div>
+          <div class="mini-stat"><strong id="finUnpaid">0 دج</strong><span>المتبقي</span></div>
+        </div>
+        <div class="row">
+          <input id="studentName" placeholder="اسم التلميذ" />
+          <input id="studentPrice" type="number" min="0" placeholder="المستحقات (دج)" />
+          <input id="studentSessions" type="number" min="0" placeholder="عدد الحصص" />
+          <button class="btn" onclick="addStudent()">إضافة</button>
+        </div>
+        <div class="row">
+          <input id="studentSearch" placeholder="بحث عن تلميذ..." oninput="render()" />
+          <button class="btn secondary" onclick="collectAllStudents()">تحصيل الكل</button>
+        </div>
+        <ul id="studentList"></ul>
+      </div>
+    </section>
+
+    <section id="tab-ai" class="section">
+      <div class="card">
+        <div class="card-top"><h3>المساعد الذكي — حياة حسام</h3><span class="pill blue">جاهز</span></div>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="chips">
+          <button class="chip" onclick="quickAsk('لخص تقدمي اليوم')">لخص تقدمي اليوم</button>
+          <button class="chip" onclick="quickAsk('تحليل أسبوعي ذكي')">تحليل أسبوعي ذكي</button>
+          <button class="chip" onclick="quickAsk('كم بقي لي من البروتين؟')">كم بقي لي من البروتين؟</button>
+          <button class="chip" onclick="quickAsk('مجموع مستحقات التلاميذ')">مستحقات التلاميذ</button>
+        </div>
+        <div class="row">
+          <input id="aiInput" placeholder="اسأل عن دروسك، بروتينك، أو تلاميذك..." onkeydown="if(event.key==='Enter')sendAi()" />
+          <button class="btn" onclick="sendAi()">إرسال</button>
+          <button class="btn ghost" onclick="clearChat()">مسح</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="section">
+      <div class="card">
+        <div class="card-top"><h3>ربط Supabase وحسابك</h3><span class="pill blue">RLS محمي</span></div>
+        <div class="row">
+          <input id="sbUrl" placeholder="Supabase Project URL" />
+          <input id="sbKey" placeholder="Supabase Anon Key" />
+          <button class="btn ghost" onclick="saveSbConfig()">حفظ الرابط</button>
+        </div>
+        <div class="row">
+          <input id="sbEmail" type="email" placeholder="بريدك الإلكتروني" />
+          <input id="sbPass" type="password" placeholder="كلمة المرور" />
+          <button class="btn" onclick="sbSignIn()">تسجيل الدخول</button>
+          <button class="btn secondary" onclick="sbSyncNow()">مزامنة الآن</button>
+          <button class="btn ghost" onclick="sbPullNow()">جلب السحابة</button>
+          <button class="btn danger" onclick="sbSignOut()">خروج</button>
+        </div>
+        <div class="status-line" id="sbStatus">غير متصل بـ Supabase حالياً.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>النسخ الاحتياطي (JSON)</h3><span class="pill">أمان</span></div>
+        <div class="row">
+          <button class="btn" onclick="exportJson()">تصدير JSON</button>
+          <button class="btn ghost" onclick="document.getElementById('importFile').click()">استيراد JSON</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importJson(event)" />
+        </div>
+        <div class="status-line" id="exportMeta">آخر تصدير: لم يتم بعد</div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" data-tab="tab-home" onclick="openTab(this.dataset.tab)"><span>🏠</span>الرئيسية</button>
+    <button data-tab="tab-study" onclick="openTab(this.dataset.tab)"><span>🎓</span>التعليم</button>
+    <button data-tab="tab-faith" onclick="openTab(this.dataset.tab)"><span>🌙</span>الديني</button>
+    <button data-tab="tab-fitness" onclick="openTab(this.dataset.tab)"><span>🏋️</span>الرياضة</button>
+    <button data-tab="tab-tutoring" onclick="openTab(this.dataset.tab)"><span>👥</span>التدريس</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "hussam_life_state_v3";
+    const CHESS_PUZZLES = [
+      "في افتتاحية تعتمد فيها على Nf3 وBe4، ما الهدف الأساسي من السيطرة على المركز قبل التبييت؟",
+      "متى يكون التبييت القصير أفضل من تأجيله في نهاية الافتتاح؟",
+      "كيف تستغل تفوق فيل في وتر مفتوح ضد حصان مقيد؟"
+    ];
+
+    const defaultState = {
+      xp: 120,
+      focusSessions: 0,
+      dhikr: 0,
+      weightKg: 63,
+      heightCm: 180,
+      weightLogs: [{ date: "أكتوبر 2026", kg: 63 }],
+      protein: 0,
+      lastExport: null,
+      chessIndex: 0,
+      lessons: [
+        { title: "الدوال العددية", track: "رياضيات", done: true },
+        { title: "الأعداد المركبة", track: "رياضيات", done: true },
+        { title: "الاحتمالات", track: "رياضيات", done: false },
+        { title: "الهندسة في الفضاء", track: "رياضيات", done: false }
+      ],
+      skills: [
+        { name: "الفرنسية (A2 → B2/C1)", progress: 45 },
+        { name: "الإنجليزية (B1 → B2/C1)", progress: 55 },
+        { name: "Python (المنذر سفان)", progress: 40 },
+        { name: "Excel & Automation (n8n/Make)", progress: 35 }
+      ],
+      srs: [
+        { word: "persévérance", meaning: "مثابرة", level: 1 },
+        { word: "consistency", meaning: "استمرارية", level: 2 }
+      ],
+      prayers: [
+        { name: "الفجر", done: true },
+        { name: "الظهر", done: false },
+        { name: "العصر", done: false },
+        { name: "المغرب", done: false },
+        { name: "العشاء", done: false }
+      ],
+      workouts: [
+        { title: "الصدر + الترايسبس", note: "حصة gym / منزل", done: false },
+        { title: "الظهر + البايسبس", note: "حصة gym / منزل", done: false },
+        { title: "الأرجل + الكتف", note: "تركيز على القوة", done: false },
+        { title: "وجباتك المفضلة", note: "معكرونة، عدس، بيض، حليب، كاوكاو، كسرة", done: true }
+      ],
+      ideas: [
+        { title: "رقمنة محلات بني موحلي", done: false },
+        { title: "تتبع مستحقات الحلاقين عبر واتساب", done: false }
+      ],
+      watchlist: [
+        { title: "The Mentalist", note: "مراجعة" },
+        { title: "Signal", note: "مقترح" }
+      ],
+      students: [
+        { name: "تلميذ 1", price: 1000, sessions: 4, paid: false },
+        { name: "تلميذ 2", price: 1000, sessions: 4, paid: false }
+      ],
+      chat: [
+        { role: "bot", text: "أهلاً يا حسام! اسألني عن دروسك، بروتينك اليومي، أو مستحقات تلاميذك." }
+      ],
+      supabase: { url: "", key: "" }
+    };
+
+    let state = loadState();
+    let lessonFilter = "all";
+    let sbClient = null;
+    let sbUser = null;
+    let focusInterval = null;
+    let focusLeft = 45 * 60;
+    let restInterval = null;
+    let restLeft = 90;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function openTab(tabId) {
+      document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".section").forEach((s) => s.classList.toggle("active", s.id === tabId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setLessonFilter(f) {
+      lessonFilter = f;
+      render();
+    }
+
+    function addLesson() {
+      const titleEl = document.getElementById("lessonInput");
+      const trackEl = document.getElementById("lessonTrack");
+      const title = titleEl.value.trim();
+      if (!title) return;
+      state.lessons.push({ title, track: trackEl.value.trim() || "رياضيات", done: false });
+      titleEl.value = "";
+      trackEl.value = "";
+      saveLocal();
+    }
+
+    function toggleLesson(i) {
+      state.lessons[i].done = !state.lessons[i].done;
+      state.xp = Math.max(0, state.xp + (state.lessons[i].done ? 20 : -20));
+      saveLocal();
+    }
+
+    function deleteLesson(i) {
+      state.lessons.splice(i, 1);
+      saveLocal();
+    }
+
+    function boostSkill(i) {
+      state.skills[i].progress = Math.min(100, state.skills[i].progress + 10);
+      state.xp += 10;
+      saveLocal();
+    }
+
+    function addSrs() {
+      const w = document.getElementById("srsWord").value.trim();
+      const m = document.getElementById("srsMeaning").value.trim();
+      if (!w || !m) return;
+      state.srs.unshift({ word: w, meaning: m, level: 1 });
+      document.getElementById("srsWord").value = "";
+      document.getElementById("srsMeaning").value = "";
+      saveLocal();
+    }
+
+    function reviewSrs(i) {
+      state.srs[i].level = Math.min(5, state.srs[i].level + 1);
+      state.xp += 10;
+      saveLocal();
+    }
+
+    function togglePrayer(i) {
+      state.prayers[i].done = !state.prayers[i].done;
+      state.xp = Math.max(0, state.xp + (state.prayers[i].done ? 15 : -15));
+      saveLocal();
+    }
+
+    function completeAllPrayers() {
+      state.prayers.forEach((p) => { if (!p.done) { p.done = true; state.xp += 15; } });
+      saveLocal();
+    }
+
+    function resetPrayers() {
+      state.prayers.forEach((p) => { p.done = false; });
+      saveLocal();
+    }
+
+    function incDhikr(n) {
+      state.dhikr += n;
+      state.xp += Math.max(1, Math.floor(n / 10));
+      saveLocal();
+    }
+
+    function resetDhikr() {
+      state.dhikr = 0;
+      saveLocal();
+    }
+
+    function toggleWorkout(i) {
+      state.workouts[i].done = !state.workouts[i].done;
+      state.xp = Math.max(0, state.xp + (state.workouts[i].done ? 15 : -15));
+      saveLocal();
+    }
+
+    function setProtein() {
+      const val = Number(document.getElementById("proteinInput").value);
+      if (Number.isNaN(val) || val < 0) return;
+      state.protein = val;
+      saveLocal();
+    }
+
+    function addProtein(g) {
+      state.protein += g;
+      state.xp += 5;
+      saveLocal();
+    }
+
+    function updateWeight() {
+      const val = Number(document.getElementById("weightInput").value);
+      if (!val || val < 30 || val > 220) return;
+      state.weightKg = val;
+      state.weightLogs.unshift({ date: new Date().toLocaleDateString("ar-DZ"), kg: val });
+      state.weightLogs = state.weightLogs.slice(0, 6);
+      document.getElementById("weightInput").value = "";
+      saveLocal();
+    }
+
+    function addStudent() {
+      const nameEl = document.getElementById("studentName");
+      const priceEl = document.getElementById("studentPrice");
+      const sessEl = document.getElementById("studentSessions");
+      const name = nameEl.value.trim();
+      if (!name) return;
+      state.students.push({
+        name,
+        price: Number(priceEl.value) || 0,
+        sessions: Number(sessEl.value) || 0,
+        paid: false
+      });
+      nameEl.value = "";
+      priceEl.value = "";
+      sessEl.value = "";
+      saveLocal();
+    }
+
+    function togglePaid(i) {
+      state.students[i].paid = !state.students[i].paid;
+      saveLocal();
+    }
+
+    function collectAllStudents() {
+      state.students.forEach((s) => { s.paid = true; });
+      saveLocal();
+    }
+
+    function addIdea() {
+      const el = document.getElementById("ideaInput");
+      if (!el.value.trim()) return;
+      state.ideas.unshift({ title: el.value.trim(), done: false });
+      el.value = "";
+      saveLocal();
+    }
+
+    function toggleIdea(i) {
+      state.ideas[i].done = !state.ideas[i].done;
+      saveLocal();
+    }
+
+    function addWatch() {
+      const el = document.getElementById("watchInput");
+      if (!el.value.trim()) return;
+      state.watchlist.unshift({ title: el.value.trim(), note: "قائمة" });
+      el.value = "";
+      saveLocal();
+    }
+
+    function nextChessPuzzle() {
+      state.chessIndex = (state.chessIndex + 1) % CHESS_PUZZLES.length;
+      saveLocal();
+    }
+
+    function renderFocus() {
+      const m = String(Math.floor(focusLeft / 60)).padStart(2, "0");
+      const s = String(focusLeft % 60).padStart(2, "0");
+      const el = document.getElementById("focusTimer");
+      if (el) el.textContent = `${m}:${s}`;
+    }
+
+    function startFocus(minutes) {
+      clearInterval(focusInterval);
+      focusLeft = minutes * 60;
+      renderFocus();
+      focusInterval = setInterval(() => {
+        if (focusLeft > 0) {
+          focusLeft--;
+          renderFocus();
+        } else {
+          clearInterval(focusInterval);
+          state.focusSessions += 1;
+          state.xp += 30;
+          saveLocal();
+        }
+      }, 1000);
+    }
+
+    function stopFocus() {
+      clearInterval(focusInterval);
+    }
+
+    function startRest(sec) {
+      clearInterval(restInterval);
+      restLeft = sec;
+      const el = document.getElementById("restTimer");
+      const tick = () => {
+        const m = String(Math.floor(restLeft / 60)).padStart(2, "0");
+        const s = String(restLeft % 60).padStart(2, "0");
+        if (el) el.textContent = `${m}:${s}`;
+        if (restLeft <= 0) clearInterval(restInterval);
+        restLeft--;
+      };
+      tick();
+      restInterval = setInterval(tick, 1000);
+    }
+
+    function quickAsk(q) {
+      document.getElementById("aiInput").value = q;
+      sendAi();
+    }
+
+    function clearChat() {
+      state.chat = [{ role: "bot", text: "تم مسح السجل. كيف أساعدك الآن يا حسام؟" }];
+      saveLocal();
+    }
+
+    function sendAi() {
+      const input = document.getElementById("aiInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.chat.push({ role: "user", text });
+
+      const doneLessons = state.lessons.filter((l) => l.done).length;
+      const donePrayers = state.prayers.filter((p) => p.done).length;
+      const unpaid = state.students.filter((s) => !s.paid).reduce((a, b) => a + Number(b.price || 0), 0);
+      const remProtein = Math.max(0, 120 - state.protein);
+
+      let reply = `تقدمك: الدروس ${doneLessons}/${state.lessons.length}، الصلوات ${donePrayers}/${state.prayers.length}، البروتين ${state.protein} غ، وغير المدفوع ${unpaid} دج.`;
+      if (text.includes("أسبوعي") || text.includes("تحليل")) {
+        const weak = [];
+        if (doneLessons < state.lessons.length) weak.push("إكمال بقية دروس الباك");
+        if (state.protein < 120) weak.push("رفع البروتين إلى 120–150 غ");
+        if (unpaid > 0) weak.push(`تحصيل ${unpaid} دج من التلاميذ`);
+        reply = weak.length ? `أولوياتك القادمة: ${weak.join("، ")}.` : "ممتاز! كل المؤشرات في المسار الصحيح.";
+      } else if (text.includes("بروتين")) {
+        reply = remProtein > 0
+          ? `باقي لك ${remProtein} غ للوصول إلى 120 غ (الهدف 120–150 غ).`
+          : `ممتاز! راك داخل الهدف (${state.protein} غ).`;
+      } else if (text.includes("تلاميذ") || text.includes("مستحقات")) {
+        reply = `عدد التلاميذ ${state.students.length} والمستحقات غير المدفوعة ${unpaid} دج.`;
+      }
+      state.chat.push({ role: "bot", text: reply });
+      input.value = "";
+      saveLocal();
+    }
+
+    function saveSbConfig() {
+      state.supabase.url = document.getElementById("sbUrl").value.trim();
+      state.supabase.key = document.getElementById("sbKey").value.trim();
+      initSupabase();
+      saveLocal();
+    }
+
+    function initSupabase() {
+      if (state.supabase.url && state.supabase.key && window.supabase) {
+        sbClient = window.supabase.createClient(state.supabase.url, state.supabase.key);
+        document.getElementById("sbStatus").textContent = "تم تهيئة عميل Supabase. سجّل دخولك للمزامنة.";
+      }
+    }
+
+    async function sbSignIn() {
+      initSupabase();
+      if (!sbClient) return;
+      const email = document.getElementById("sbEmail").value.trim();
+      const password = document.getElementById("sbPass").value;
+      const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        document.getElementById("sbStatus").textContent = "خطأ في الدخول: " + error.message;
+        return;
+      }
+      sbUser = data.user;
+      document.getElementById("sbStatus").textContent = "تم الدخول: " + sbUser.email;
+      await sbSyncNow();
+    }
+
+    async function sbSyncNow() {
+      if (!sbClient || !sbUser) {
+        document.getElementById("sbStatus").textContent = "سجّل دخولك أولاً في Supabase.";
+        return;
+      }
+      const { error } = await sbClient.from("hussam_state").upsert({
+        user_id: sbUser.id,
+        payload: state,
+        updated_at: new Date().toISOString()
+      });
+      document.getElementById("sbStatus").textContent = error
+        ? "فشلت المزامنة: " + error.message
+        : "تمت مزامنة البيانات بنجاح.";
+    }
+
+    async function sbPullNow() {
+      if (!sbClient || !sbUser) return;
+      const { data, error } = await sbClient
+        .from("hussam_state")
+        .select("payload")
+        .eq("user_id", sbUser.id)
+        .single();
+      if (error || !data?.payload) {
+        document.getElementById("sbStatus").textContent = "لا توجد نسخة سحابية بعد.";
+        return;
+      }
+      state = { ...defaultState, ...data.payload };
+      saveLocal();
+      document.getElementById("sbStatus").textContent = "تم جلب البيانات من السحابة.";
+    }
+
+    async function sbSignOut() {
+      if (sbClient) await sbClient.auth.signOut();
+      sbUser = null;
+      saveLocal();
+      document.getElementById("sbStatus").textContent = "تم تسجيل الخروج.";
+    }
+
+    function exportJson() {
+      state.lastExport = new Date().toLocaleString("ar-DZ");
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hussam-life-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      saveLocal();
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...defaultState, ...JSON.parse(reader.result) };
+          saveLocal();
+        } catch {
+          alert("ملف JSON غير صالح");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function render() {
+      const doneLessons = state.lessons.filter((l) => l.done).length;
+      const donePrayers = state.prayers.filter((p) => p.done).length;
+      const totalFin = state.students.reduce((s, x) => s + Number(x.price || 0), 0);
+      const paidFin = state.students.filter((s) => s.paid).reduce((s, x) => s + Number(x.price || 0), 0);
+      const unpaidTotal = totalFin - paidFin;
+
+      const level = Math.max(1, Math.floor(state.xp / 120) + 1);
+      const levelRem = 120 - (state.xp % 120);
+      const levelPct = ((state.xp % 120) / 120) * 100;
+      const readiness = state.lessons.length ? Math.round((doneLessons / state.lessons.length) * 100) : 0;
+      const bmi = (state.weightKg / Math.pow(state.heightCm / 100, 2)).toFixed(1);
+      const pPct = Math.min(100, Math.round((state.protein / 150) * 100));
+
+      document.getElementById("levelLabel").textContent = `المستوى ${level} • ${state.xp} XP`;
+      document.getElementById("barLevel").style.width = `${levelPct}%`;
+      document.getElementById("levelSub").textContent = `المتبقي للمستوى القادم: ${levelRem} XP`;
+
+      document.getElementById("homeLessons").innerHTML = `<bdi>${doneLessons} / ${state.lessons.length}</bdi>`;
+      document.getElementById("readinessPill").textContent = `جاهزية ${readiness}%`;
+      document.getElementById("studyCountPill").innerHTML = `<bdi>${doneLessons} / ${state.lessons.length}</bdi>`;
+      document.getElementById("homePrayers").innerHTML = `<bdi>${donePrayers} / ${state.prayers.length}</bdi>`;
+      document.getElementById("faithCountPill").innerHTML = `<bdi>${donePrayers} / ${state.prayers.length}</bdi>`;
+      document.getElementById("homeStudents").textContent = String(state.students.length);
+      document.getElementById("homeUnpaid").textContent = `غير مدفوع: ${unpaidTotal} دج`;
+      document.getElementById("unpaidPill").textContent = `غير مدفوع: ${unpaidTotal} دج`;
+      document.getElementById("homeProtein").textContent = `${state.protein} غ`;
+      document.getElementById("proteinPctPill").textContent = `${pPct}%`;
+      document.getElementById("homeWeight").textContent = `الوزن: ${state.weightKg} كغ • الطول: ${state.heightCm} سم • BMI: ${bmi}`;
+
+      document.getElementById("barLessons").style.width = `${readiness}%`;
+      document.getElementById("barPrayers").style.width = `${state.prayers.length ? (donePrayers / state.prayers.length) * 100 : 0}%`;
+
+      document.getElementById("focusMsg").textContent = `جلسات اليوم: ${state.focusSessions} • إتمام الجلسة يمنحك +30 XP.`;
+      document.getElementById("dhikrCount").textContent = String(state.dhikr);
+      document.getElementById("chessPuzzle").textContent = CHESS_PUZZLES[state.chessIndex % CHESS_PUZZLES.length];
+
+      document.getElementById("finTotal").textContent = `${totalFin} دج`;
+      document.getElementById("finPaid").textContent = `${paidFin} دج`;
+      document.getElementById("finUnpaid").textContent = `${unpaidTotal} دج`;
+
+      document.getElementById("proteinFeedback").textContent =
+        state.protein >= 120 && state.protein <= 150
+          ? "ممتاز! ضمن المجال المطلوب (120–150 غ)."
+          : `المتبقي للحد الأدنى (120 غ): ${Math.max(0, 120 - state.protein)} غ.`;
+
+      document.getElementById("sbUrl").value = state.supabase.url || "";
+      document.getElementById("sbKey").value = state.supabase.key || "";
+      document.getElementById("exportMeta").textContent = `آخر تصدير: ${state.lastExport || "لم يتم بعد"}`;
+
+      const connected = Boolean(sbUser);
+      document.getElementById("syncBadge").textContent = connected ? "متصل" : "محلي";
+      document.getElementById("syncSummary").textContent = connected
+        ? `مرتبط بحساب ${sbUser.email} على Supabase.`
+        : "البيانات محفوظة محلياً على الجهاز.";
+      document.getElementById("netStatus").textContent = `الشبكة: ${navigator.onLine ? "متصل بالإنترنت" : "وضع عدم الاتصال (Offline)"}`;
+
+      const filteredLessons = state.lessons.filter((l) =>
+        lessonFilter === "all" ? true : lessonFilter === "done" ? l.done : !l.done
+      );
+      document.getElementById("lessonList").innerHTML = filteredLessons.map((l) => {
+        const realIdx = state.lessons.indexOf(l);
+        return `
+          <li>
+            <div><strong>${l.done ? "✅" : "⬜"} ${l.title}</strong><div class="sub">${l.track || "رياضيات"}</div></div>
+            <div class="actions">
+              <button class="btn secondary" onclick="toggleLesson(${realIdx})">${l.done ? "إلغاء" : "إنجاز"}</button>
+              <button class="btn danger" onclick="deleteLesson(${realIdx})">حذف</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+
+      document.getElementById("skillList").innerHTML = state.skills.map((s, i) => `
+        <li>
+          <div style="flex:1;min-width:180px">
+            <strong>${s.name}</strong>
+            <div class="bar"><i style="width:${s.progress}%"></i></div>
+          </div>
+          <div class="actions">
+            <span class="pill blue">${s.progress}%</span>
+            <button class="btn ghost" onclick="boostSkill(${i})">+10%</button>
+          </div>
+        </li>
+      `).join("");
+
+      document.getElementById("srsList").innerHTML = state.srs.map((item, i) => `
+        <li>
+          <div><strong>${item.word}</strong> — ${item.meaning}<div class="sub">المستوى: ${item.level}/5</div></div>
+          <button class="btn secondary" onclick="reviewSrs(${i})">تمت مراجعتها</button>
+        </li>
+      `).join("");
+
+      document.getElementById("prayerList").innerHTML = state.prayers.map((p, i) => `
+        <li>
+          <span>${p.done ? "✅" : "⬜"} ${p.name}</span>
+          <button class="btn secondary" onclick="togglePrayer(${i})">${p.done ? "إلغاء" : "تمت"}</button>
+        </li>
+      `).join("");
+
+      document.getElementById("weightHistory").innerHTML = state.weightLogs.map((w) => `
+        <li><span>${w.date}</span><strong>${w.kg} كغ</strong></li>
+      `).join("");
+
+      document.getElementById("workoutList").innerHTML = state.workouts.map((w, i) => `
+        <li>
+          <div><strong>${w.done ? "✅" : "⬜"} ${w.title}</strong><div class="sub">${w.note}</div></div>
+          <button class="btn secondary" onclick="toggleWorkout(${i})">${w.done ? "إلغاء" : "إنجاز"}</button>
+        </li>
+      `).join("");
+
+      document.getElementById("ideaList").innerHTML = state.ideas.map((item, i) => `
+        <li>
+          <span>${item.done ? "✅" : "💡"} ${item.title}</span>
+          <button class="btn ghost" onclick="toggleIdea(${i})">${item.done ? "إلغاء" : "منجز"}</button>
+        </li>
+      `).join("");
+
+      document.getElementById("watchList").innerHTML = state.watchlist.map((item) => `
+        <li><span>🎬 ${item.title}</span><span class="pill blue">${item.note}</span></li>
+      `).join("");
+
+      const q = (document.getElementById("studentSearch")?.value || "").trim();
+      const filteredStudents = state.students.filter((s) => !q || s.name.includes(q));
+      document.getElementById("studentList").innerHTML = filteredStudents.map((s) => {
+        const realIdx = state.students.indexOf(s);
+        return `
+          <li>
+            <div>
+              <strong>${s.name}</strong>
+              <div class="sub">${s.price} دج • ${s.sessions || 0} حصص • ${s.paid ? "مدفوع" : "غير مدفوع"}</div>
+            </div>
+            <button class="btn secondary" onclick="togglePaid(${realIdx})">${s.paid ? "غير مدفوع" : "تأكيد الدفع"}</button>
+          </li>
+        `;
+      }).join("");
+
+      const chatBox = document.getElementById("chatBox");
+      chatBox.innerHTML = state.chat.map((m) => `<div class="msg ${m.role}">${m.text}</div>`).join("");
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    window.addEventListener("online", render);
+    window.addEventListener("offline", render);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    renderFocus();
+    initSupabase();
+    render();
+  </script>
+</body>
+</html>
